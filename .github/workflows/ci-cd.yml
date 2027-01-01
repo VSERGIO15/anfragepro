@@ -45,15 +45,15 @@ jobs:
     needs: quality
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
     steps:
       - name: Trigger Render deployment
-        if: ${{ secrets.RENDER_DEPLOY_HOOK != '' }}
-        env:
-          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        if: env.RENDER_DEPLOY_HOOK != ''
         run: curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK"
 
       - name: Explain missing Render Deploy Hook
-        if: ${{ secrets.RENDER_DEPLOY_HOOK == '' }}
+        if: env.RENDER_DEPLOY_HOOK == ''
         run: |
           echo "::warning::Deployment was not triggered because the RENDER_DEPLOY_HOOK repository secret is not configured."
           echo "Create a Render Deploy Hook and add its URL as the GitHub Actions secret RENDER_DEPLOY_HOOK."
