@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "e2e:live": "node scripts/e2e-live.js"
+    "e2e:live": "node scripts/e2e-live.js",
+    "check": "node --check server.js && find scripts -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "test": "node scripts/ci-smoke.js",
+    "build": "npm run check && npm pack --dry-run"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
